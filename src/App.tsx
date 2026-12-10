@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { DemoBanner } from './components/common/DemoBanner';
+import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
+import { LandingPage } from './pages/LandingPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { ReportLostPage } from './pages/ReportLostPage';
+import { ReportFoundPage } from './pages/ReportFoundPage';
+import { InvestigationPage } from './pages/InvestigationPage';
+import { VerificationPage } from './pages/VerificationPage';
+import { RecoveryPage } from './pages/RecoveryPage';
+import { StaffAdminPage } from './pages/StaffAdminPage';
+import { api } from './lib/api';
+
+export const App: React.FC = () => {
+  const [resetKey, setResetKey] = useState(0);
+
+  const handleResetDemo = async () => {
+    await api.resetDemo();
+    setResetKey((prev) => prev + 1);
+  };
+
+  return (
+    <BrowserRouter key={resetKey}>
+      <div className="min-h-screen flex flex-col bg-[#0B0E14] text-slate-100 font-sans selection:bg-violet-500/30 selection:text-violet-200">
+
+        {/* Banner */}
+        <DemoBanner onResetDemo={handleResetDemo} />
+
+        {/* Navigation */}
+        <Navbar />
+
+        {/* Main Content */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/report-lost" element={<ReportLostPage />} />
+            <Route path="/report-found" element={<ReportFoundPage />} />
+            <Route path="/investigations" element={<DashboardPage />} />
+            <Route path="/investigations/:id" element={<InvestigationPage />} />
+            <Route path="/verification" element={<VerificationPage />} />
+            <Route path="/recovery" element={<RecoveryPage />} />
+            <Route path="/staff-portal" element={<StaffAdminPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+
+        {/* Footer */}
+        <Footer />
+
+      </div>
+    </BrowserRouter>
+  );
+};
