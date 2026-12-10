@@ -1,4 +1,4 @@
-import { LostReport, FoundReport, Investigation, SystemStats, AgentEventLog } from '../types';
+import { LostReport, FoundReport, Investigation, SystemStats, AgentEventLog, AppNotification } from '../types';
 
 export const INITIAL_LOST_REPORTS: LostReport[] = [
   {
@@ -10,7 +10,7 @@ export const INITIAL_LOST_REPORTS: LostReport[] = [
     secondaryColors: ['Black', 'White'],
     brand: 'Hydro Flask',
     locationLost: 'Main Library (2nd Floor)',
-    dateLost: new Date(Date.now() - 3600000 * 18).toISOString(), // 18 hours ago
+    dateLost: new Date(Date.now() - 3600000 * 18).toISOString(),
     imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&q=80&w=800',
     visualAttributes: {
       category: 'Water Bottles & Containers',
@@ -112,7 +112,7 @@ export const INITIAL_FOUND_REPORTS: FoundReport[] = [
     secondaryColors: ['Black', 'Multicolor'],
     brand: 'Hydro Flask',
     locationFound: 'Main Library (2nd Floor)',
-    dateFound: new Date(Date.now() - 3600000 * 12).toISOString(), // 12 hours ago
+    dateFound: new Date(Date.now() - 3600000 * 12).toISOString(),
     imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&q=80&w=800',
     visualAttributes: {
       category: 'Water Bottles & Containers',
@@ -264,6 +264,36 @@ export const INITIAL_SYSTEM_STATS: SystemStats = {
   pendingVerificationsCount: 5,
   completedRecoveriesCount: 12
 };
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: 'notif-001',
+    title: 'High Confidence Match Discovered!',
+    message: 'Agent 2 matched Blue Hydro Flask (#lost-001) with Candidate found-001 at 98/100 score.',
+    type: 'MATCH',
+    caseId: 'inv-89241',
+    createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
+    read: false
+  },
+  {
+    id: 'notif-002',
+    title: 'Verification Action Requested',
+    message: 'Agent 3 requires private detail answers for Investigation #inv-89241.',
+    type: 'VERIFICATION',
+    caseId: 'inv-89241',
+    createdAt: new Date(Date.now() - 3600000 * 1).toISOString(),
+    read: false
+  },
+  {
+    id: 'notif-003',
+    title: 'Staff Portal Review Pending',
+    message: 'Campus Security Officer review queued for Hydro Flask claim.',
+    type: 'STAFF',
+    caseId: 'inv-89241',
+    createdAt: new Date(Date.now() - 1800000).toISOString(),
+    read: true
+  }
+];
 
 export const INITIAL_AGENT_EVENT_LOGS: AgentEventLog[] = [
   {

@@ -64,7 +64,7 @@ export interface LostReport {
   status: 'OPEN' | 'MATCHED' | 'RECOVERED' | 'CLOSED';
   // Private attributes (stored separately & protected server-side)
   privateDetails?: {
-    uniqueIdentifiers: string[]; // e.g. "Sticker of NASA on bottom left", "Scratch on back cover"
+    uniqueIdentifiers: string[];
     internalContents?: string;
     customAnswers?: Record<string, string>;
   };
@@ -156,7 +156,7 @@ export interface Investigation {
     isSimulated: boolean;
   };
   pickupPass?: {
-    passCode: string; // Displayed to user (e.g. "LFD-792-841")
+    passCode: string;
     expiresAt: string;
     location: string;
     qrData: string;
@@ -164,6 +164,16 @@ export interface Investigation {
   };
   createdAt: string;
   updatedAt: string;
+}
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'MATCH' | 'VERIFICATION' | 'STAFF' | 'PASS' | 'RECOVERY' | 'SYSTEM';
+  caseId?: string;
+  createdAt: string;
+  read: boolean;
 }
 
 export interface VerificationAttemptRequest {

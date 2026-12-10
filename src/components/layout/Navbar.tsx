@@ -9,9 +9,12 @@ import {
   UserCheck,
   Menu,
   X,
-  Compass
+  Compass,
+  MapPin,
+  Activity
 } from 'lucide-react';
 import { Button } from '../common/Button';
+import { NotificationBell } from '../common/NotificationBell';
 
 export const Navbar: React.FC = () => {
   const location = useLocation();
@@ -19,11 +22,11 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { path: '/dashboard', label: 'Dashboard', icon: Layers },
+    { path: '/campus-intelligence', label: 'Campus Map', icon: MapPin },
+    { path: '/command-centre', label: 'Command Centre', icon: Compass },
+    { path: '/analytics', label: 'Analytics', icon: Activity },
     { path: '/report-lost', label: 'Report Lost', icon: Search },
     { path: '/report-found', label: 'Report Found', icon: PlusCircle },
-    { path: '/investigations', label: 'Investigations', icon: Compass },
-    { path: '/verification', label: 'Verification', icon: ShieldCheck },
-    { path: '/recovery', label: 'Recovery & Pass', icon: Key },
     { path: '/staff-portal', label: 'Staff Portal', icon: UserCheck, badge: 'Demo' },
   ];
 
@@ -52,7 +55,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.path);
@@ -61,7 +64,7 @@ export const Navbar: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                     active
                       ? 'bg-violet-600/15 text-violet-300 border border-violet-500/30'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
@@ -79,8 +82,9 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Action CTA */}
+          {/* Action CTA & Notification Bell */}
           <div className="hidden sm:flex items-center gap-3">
+            <NotificationBell />
             <Link to="/investigations/inv-89241">
               <Button
                 variant="cyan"
@@ -94,7 +98,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile menu toggle */}
-          <div className="flex lg:hidden">
+          <div className="flex xl:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
@@ -113,7 +117,7 @@ export const Navbar: React.FC = () => {
         <nav
           id="mobile-navigation"
           aria-label="Mobile Navigation"
-          className="lg:hidden bg-[#101521] border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 animate-fade-in"
+          className="xl:hidden bg-[#101521] border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 animate-fade-in"
         >
           {navLinks.map((link) => {
             const Icon = link.icon;
@@ -142,10 +146,11 @@ export const Navbar: React.FC = () => {
               </Link>
             );
           })}
-          <div className="pt-2">
-            <Link to="/investigations/inv-89241" onClick={() => setMobileMenuOpen(false)}>
+          <div className="pt-2 flex items-center gap-2">
+            <NotificationBell />
+            <Link to="/investigations/inv-89241" onClick={() => setMobileMenuOpen(false)} className="flex-1">
               <Button variant="cyan" size="md" className="w-full justify-center">
-                Explore Live Demo Investigation
+                Explore Live Demo
               </Button>
             </Link>
           </div>

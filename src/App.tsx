@@ -11,6 +11,9 @@ import { InvestigationPage } from './pages/InvestigationPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { RecoveryPage } from './pages/RecoveryPage';
 import { StaffAdminPage } from './pages/StaffAdminPage';
+import { CampusIntelligencePage } from './pages/CampusIntelligencePage';
+import { InvestigationCommandPage } from './pages/InvestigationCommandPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { api } from './lib/api';
 
 export const App: React.FC = () => {
@@ -46,7 +49,10 @@ export const App: React.FC = () => {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/report-lost" element={<ReportLostPage />} />
             <Route path="/report-found" element={<ReportFoundPage />} />
-            <Route path="/investigations" element={<DashboardPage />} />
+            <Route path="/campus-intelligence" element={<CampusIntelligencePage />} />
+            <Route path="/command-centre" element={<InvestigationCommandPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/investigations" element={<InvestigationCommandPage />} />
             <Route path="/investigations/:id" element={<InvestigationPage />} />
             <Route path="/verification" element={<VerificationPage />} />
             <Route path="/recovery" element={<RecoveryPage />} />
