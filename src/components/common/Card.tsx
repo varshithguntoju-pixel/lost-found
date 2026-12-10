@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverEffect?: boolean;
-  glow?: 'none' | 'violet' | 'cyan';
+  glow?: 'none' | 'violet' | 'cyan' | 'amber';
   children: React.ReactNode;
 }
 
@@ -18,6 +18,7 @@ export const Card: React.FC<CardProps> = ({
     none: '',
     violet: 'hover:border-violet-500/40 hover:shadow-glow-violet',
     cyan: 'hover:border-cyan-500/40 hover:shadow-glow-cyan',
+    amber: 'hover:border-amber-500/40 hover:shadow-glow-cyan',
   };
 
   return (
