@@ -55,6 +55,7 @@ export class OwnershipVerificationAgent {
     // Deterministic keyword and string comparison logic
     let correctCount = 0;
     const requiredIdentifiers = privateDetails.uniqueIdentifiers;
+    const GENERIC_WORDS = new Set(['sticker', 'stickers', 'logo', 'bottle', 'color', 'black', 'blue', 'front', 'back', 'left', 'right', 'item']);
 
     Object.entries(claimantAnswers).forEach(([key, value]) => {
       if (!value || value.trim().length === 0) return;
@@ -64,10 +65,10 @@ export class OwnershipVerificationAgent {
       // Check if claimant answer matches any stored private identifier or custom answer key
       const isMatch = requiredIdentifiers.some((identifier) => {
         const identifierLower = identifier.toLowerCase();
-        // Extract key terms from expected answer
-        const keyTerms = identifierLower.split(/\s+/).filter(w => w.length > 3);
-        const matchesTerms = keyTerms.some(term => trimmedVal.includes(term));
-        return matchesTerms || safeCompareStrings(trimmedVal, identifierLower);
+        // Extract specific non-generic key terms from expected answer
+        const keyTerms = identifierLower.split(/\s+/).filter(w => w.length > 3 && !GENERIC_WORDS.has(w));
+        const matchesSpecificTerm = keyTerms.length > 0 && keyTerms.some(term => trimmedVal.includes(term));
+        return matchesSpecificTerm || safeCompareStrings(trimmedVal, identifierLower);
       });
 
       if (isMatch) {

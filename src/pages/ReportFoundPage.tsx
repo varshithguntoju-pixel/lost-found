@@ -5,11 +5,7 @@ import {
   Upload,
   Eye,
   Sparkles,
-  AlertCircle,
-  ShieldCheck,
-  MapPin,
-  Clock,
-  Building
+  AlertCircle
 } from 'lucide-react';
 import { ItemCategory, CampusLocation } from '../types';
 import { api } from '../lib/api';
@@ -119,7 +115,7 @@ export const ReportFoundPage: React.FC = () => {
       <div className="pb-4 border-b border-slate-800">
         <div className="flex items-center gap-2.5">
           <div className="w-10 h-10 rounded-xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-            <PlusCircle className="w-5 h-5" />
+            <PlusCircle className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Report a Found Item</h1>
@@ -131,8 +127,8 @@ export const ReportFoundPage: React.FC = () => {
       </div>
 
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center gap-2">
-          <AlertCircle className="w-5 h-5 shrink-0" />
+        <div role="alert" aria-live="assertive" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center gap-2">
+          <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -141,10 +137,10 @@ export const ReportFoundPage: React.FC = () => {
 
         <Card className="bg-[#131824] border-slate-800 space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Eye className="w-4 h-4 text-cyan-400" />
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Eye className="w-4 h-4 text-cyan-400" aria-hidden="true" />
               <span>Found Item Specifications</span>
-            </h3>
+            </h2>
             <Badge variant="cyan" size="sm">Public Security Log</Badge>
           </div>
 
@@ -153,28 +149,33 @@ export const ReportFoundPage: React.FC = () => {
             {/* Left: Form Controls */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Item Title *
+                <label htmlFor="found-title" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Item Title <span className="text-rose-400">*</span>
                 </label>
                 <input
+                  id="found-title"
                   type="text"
                   required
+                  aria-required="true"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Blue Metal Water Bottle"
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Category *
+                  <label htmlFor="found-category" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Category <span className="text-rose-400">*</span>
                   </label>
                   <select
+                    id="found-category"
+                    required
+                    aria-required="true"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value as ItemCategory })}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   >
                     {categories.map((cat) => (
                       <option key={cat} value={cat}>{cat}</option>
@@ -183,97 +184,108 @@ export const ReportFoundPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="found-brand" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Visible Brand
                   </label>
                   <input
+                    id="found-brand"
                     type="text"
                     value={formData.brand || ''}
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                     placeholder="e.g. Hydro Flask, Dell"
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Primary Color *
+                  <label htmlFor="found-primary-color" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Primary Color <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="found-primary-color"
                     type="text"
                     required
+                    aria-required="true"
                     value={formData.primaryColor}
                     onChange={(e) => setFormData({ ...formData, primaryColor: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="found-secondary-color" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Secondary Colors
                   </label>
                   <input
+                    id="found-secondary-color"
                     type="text"
                     value={formData.secondaryColors}
                     onChange={(e) => setFormData({ ...formData, secondaryColors: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Holding Desk / Storage Location *
+                <label htmlFor="found-holding-location" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Holding Desk / Storage Location <span className="text-rose-400">*</span>
                 </label>
                 <input
+                  id="found-holding-location"
                   type="text"
                   required
+                  aria-required="true"
                   value={formData.holdingLocation}
                   onChange={(e) => setFormData({ ...formData, holdingLocation: e.target.value })}
                   placeholder="e.g. Library Lost & Found Desk - Desk 2B"
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 />
               </div>
             </div>
 
             {/* Right: Photo Upload & Location */}
             <div className="space-y-4">
-              <label className="block text-xs font-semibold text-slate-300">
+              <label htmlFor="found-image-input" className="block text-xs font-semibold text-slate-300">
                 Found Item Photograph
               </label>
 
-              <div className="relative group border-2 border-dashed border-slate-700 rounded-2xl p-4 text-center hover:border-cyan-500 transition-colors bg-slate-900/60">
+              <div className="relative group border-2 border-dashed border-slate-700 rounded-2xl p-4 text-center hover:border-cyan-500 transition-colors bg-slate-900/60 focus-within:ring-2 focus-within:ring-cyan-500">
                 {imagePreview ? (
                   <img
                     src={imagePreview}
-                    alt="Found item"
+                    alt="Found item photograph preview"
                     className="w-full h-48 object-cover rounded-xl border border-slate-800"
                   />
                 ) : (
                   <div className="py-8 space-y-2">
-                    <Upload className="w-8 h-8 text-slate-500 mx-auto" />
+                    <Upload className="w-8 h-8 text-slate-500 mx-auto" aria-hidden="true" />
                     <p className="text-xs text-slate-400">Click to upload photo (Max 5MB)</p>
                   </div>
                 )}
                 <input
+                  id="found-image-input"
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
+                  aria-label="Upload found item photograph"
                   className="absolute inset-0 opacity-0 cursor-pointer"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Found Location *
+                  <label htmlFor="found-location" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Found Location <span className="text-rose-400">*</span>
                   </label>
                   <select
+                    id="found-location"
+                    required
+                    aria-required="true"
                     value={formData.locationFound}
                     onChange={(e) => setFormData({ ...formData, locationFound: e.target.value as CampusLocation })}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   >
                     {locations.map((loc) => (
                       <option key={loc} value={loc}>{loc}</option>
@@ -282,30 +294,34 @@ export const ReportFoundPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Found Date & Time *
+                  <label htmlFor="found-date" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Found Date & Time <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="found-date"
                     type="datetime-local"
                     required
+                    aria-required="true"
                     value={formData.dateFound}
                     onChange={(e) => setFormData({ ...formData, dateFound: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Public Notes / Description *
+                <label htmlFor="found-description" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Public Notes / Description <span className="text-rose-400">*</span>
                 </label>
                 <textarea
+                  id="found-description"
                   required
+                  aria-required="true"
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Notes for owner..."
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 />
               </div>
 
@@ -321,7 +337,7 @@ export const ReportFoundPage: React.FC = () => {
             variant="cyan"
             size="lg"
             isLoading={isSubmitting}
-            leftIcon={<Sparkles className="w-5 h-5 text-white" />}
+            leftIcon={<Sparkles className="w-5 h-5 text-white" aria-hidden="true" />}
             className="px-8 font-bold shadow-glow-cyan"
           >
             Submit Found Item & Trigger AI Matcher

@@ -25,14 +25,22 @@ export const App: React.FC = () => {
     <BrowserRouter key={resetKey}>
       <div className="min-h-screen flex flex-col bg-[#0B0E14] text-slate-100 font-sans selection:bg-violet-500/30 selection:text-violet-200">
 
-        {/* Banner */}
+        {/* WCAG Skip to Main Content Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-violet-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-lg focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
+        {/* Demo Banner */}
         <DemoBanner onResetDemo={handleResetDemo} />
 
-        {/* Navigation */}
+        {/* Navigation Header */}
         <Navbar />
 
-        {/* Main Content */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {/* Main Content Landmark */}
+        <main id="main-content" tabIndex={-1} aria-label="Main Content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 focus:outline-none">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />

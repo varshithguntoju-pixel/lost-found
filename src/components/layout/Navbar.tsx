@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Search,
   PlusCircle,
-  CheckCircle2,
   Layers,
   ShieldCheck,
   Key,
@@ -36,7 +35,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16">
 
           {/* Brand Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" aria-label="The Lost and Found Detective Home" className="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-violet-500 rounded-xl p-1">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 p-0.5 shadow-lg shadow-violet-600/20 group-hover:scale-105 transition-transform duration-300">
               <div className="w-full h-full bg-[#0B0E14] rounded-[10px] flex items-center justify-center">
                 <Search className="w-5 h-5 text-violet-400 group-hover:text-cyan-400 transition-colors" />
@@ -53,7 +52,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.path);
@@ -61,13 +60,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                     active
                       ? 'bg-violet-600/15 text-violet-300 border border-violet-500/30'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${active ? 'text-violet-400' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 ${active ? 'text-violet-400' : 'text-slate-400'}`} aria-hidden="true" />
                   <span>{link.label}</span>
                   {link.badge && (
                     <span className="px-1.5 py-0.2 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded text-[9px] font-bold">
@@ -85,7 +85,7 @@ export const Navbar: React.FC = () => {
               <Button
                 variant="cyan"
                 size="sm"
-                leftIcon={<Compass className="w-4 h-4" />}
+                leftIcon={<Compass className="w-4 h-4" aria-hidden="true" />}
                 className="font-semibold text-xs"
               >
                 Explore Live Demo
@@ -97,9 +97,12 @@ export const Navbar: React.FC = () => {
           <div className="flex lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -107,7 +110,11 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#101521] border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile Navigation"
+          className="lg:hidden bg-[#101521] border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 animate-fade-in"
+        >
           {navLinks.map((link) => {
             const Icon = link.icon;
             const active = isActive(link.path);
@@ -115,15 +122,16 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium ${
+                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                   active
                     ? 'bg-violet-600/20 text-violet-300 border border-violet-500/30'
                     : 'text-slate-300 hover:bg-slate-800/60'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="w-5 h-5 text-violet-400" />
+                  <Icon className="w-5 h-5 text-violet-400" aria-hidden="true" />
                   <span>{link.label}</span>
                 </div>
                 {link.badge && (
@@ -141,7 +149,7 @@ export const Navbar: React.FC = () => {
               </Button>
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

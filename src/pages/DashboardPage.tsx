@@ -4,24 +4,19 @@ import {
   Search,
   PlusCircle,
   Compass,
-  ShieldCheck,
   CheckCircle2,
   Clock,
-  Activity,
-  Sparkles,
   RefreshCw,
   Filter,
   ArrowUpRight,
-  TrendingUp,
-  MapPin,
-  Tag
+  MapPin
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { LostReport, FoundReport, SystemStats, Investigation } from '../types';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
-import { formatDate, formatTimeAgo } from '../lib/utils';
+import { formatTimeAgo } from '../lib/utils';
 
 export const DashboardPage: React.FC = () => {
   const [stats, setStats] = useState<SystemStats | null>(null);
@@ -89,12 +84,12 @@ export const DashboardPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link to="/report-lost">
-            <Button variant="primary" size="sm" leftIcon={<Search className="w-4 h-4" />}>
+            <Button variant="primary" size="sm" leftIcon={<Search className="w-4 h-4" aria-hidden="true" />}>
               Report Lost
             </Button>
           </Link>
           <Link to="/report-found">
-            <Button variant="cyan" size="sm" leftIcon={<PlusCircle className="w-4 h-4" />}>
+            <Button variant="cyan" size="sm" leftIcon={<PlusCircle className="w-4 h-4" aria-hidden="true" />}>
               Report Found
             </Button>
           </Link>
@@ -102,7 +97,7 @@ export const DashboardPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={handleResetDemo}
-            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+            leftIcon={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
           >
             Reset Demo State
           </Button>
@@ -115,7 +110,7 @@ export const DashboardPage: React.FC = () => {
         <Card className="bg-[#131824] border-slate-800 p-5 space-y-2">
           <div className="flex items-center justify-between text-slate-400 text-xs font-medium">
             <span>Total Lost Reports</span>
-            <Search className="w-4 h-4 text-violet-400" />
+            <Search className="w-4 h-4 text-violet-400" aria-hidden="true" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-white">
             {stats?.totalLostReports || 24}
@@ -126,7 +121,7 @@ export const DashboardPage: React.FC = () => {
         <Card className="bg-[#131824] border-slate-800 p-5 space-y-2">
           <div className="flex items-center justify-between text-slate-400 text-xs font-medium">
             <span>Total Found Reports</span>
-            <PlusCircle className="w-4 h-4 text-cyan-400" />
+            <PlusCircle className="w-4 h-4 text-cyan-400" aria-hidden="true" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-white">
             {stats?.totalFoundReports || 19}
@@ -137,7 +132,7 @@ export const DashboardPage: React.FC = () => {
         <Card className="bg-[#131824] border-slate-800 p-5 space-y-2">
           <div className="flex items-center justify-between text-slate-400 text-xs font-medium">
             <span>Potential Matches</span>
-            <Compass className="w-4 h-4 text-amber-400" />
+            <Compass className="w-4 h-4 text-amber-400" aria-hidden="true" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-amber-400">
             {stats?.potentialMatchesCount || 14}
@@ -148,7 +143,7 @@ export const DashboardPage: React.FC = () => {
         <Card className="bg-[#131824] border-slate-800 p-5 space-y-2">
           <div className="flex items-center justify-between text-slate-400 text-xs font-medium">
             <span>Pending Verifications</span>
-            <Clock className="w-4 h-4 text-blue-400" />
+            <Clock className="w-4 h-4 text-blue-400" aria-hidden="true" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-blue-400">
             {stats?.pendingVerificationsCount || 5}
@@ -159,7 +154,7 @@ export const DashboardPage: React.FC = () => {
         <Card className="bg-[#131824] border-slate-800 p-5 space-y-2 col-span-2 md:col-span-1">
           <div className="flex items-center justify-between text-slate-400 text-xs font-medium">
             <span>Completed Recoveries</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-emerald-400">
             {stats?.completedRecoveriesCount || 12}
@@ -178,9 +173,9 @@ export const DashboardPage: React.FC = () => {
                 <Badge variant="violet" size="sm">Active Feature Investigation</Badge>
                 <span className="text-xs font-mono text-slate-400">ID: {investigations[0].id}</span>
               </div>
-              <h3 className="text-xl font-extrabold text-white">
+              <h2 className="text-xl font-extrabold text-white">
                 {investigations[0].lostReport.title}
-              </h3>
+              </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Matched against <strong>{investigations[0].candidates[0]?.foundReport.title}</strong> at {investigations[0].lostReport.locationLost}. Total Agent Score: <span className="text-cyan-300 font-bold font-mono">{investigations[0].candidates[0]?.scoreBreakdown.totalScore || 98}/100</span>.
               </p>
@@ -188,7 +183,7 @@ export const DashboardPage: React.FC = () => {
 
             <div className="shrink-0 flex items-center gap-3">
               <Link to={`/investigations/${investigations[0].id}`}>
-                <Button variant="cyan" size="md" rightIcon={<ArrowUpRight className="w-4 h-4" />}>
+                <Button variant="cyan" size="md" rightIcon={<ArrowUpRight className="w-4 h-4" aria-hidden="true" />}>
                   Inspect 4-Agent Pipeline
                 </Button>
               </Link>
@@ -200,7 +195,7 @@ export const DashboardPage: React.FC = () => {
       {/* Category Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-[#101521] p-4 rounded-xl border border-slate-800">
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-          <Filter className="w-4 h-4 text-violet-400" />
+          <Filter className="w-4 h-4 text-violet-400" aria-hidden="true" />
           <span>Filter Reports by Category:</span>
         </div>
 
@@ -209,7 +204,7 @@ export const DashboardPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                 selectedCategory === cat
                   ? 'bg-violet-600 text-white shadow-sm'
                   : 'bg-slate-800/60 text-slate-400 hover:text-white hover:bg-slate-800'
@@ -225,12 +220,12 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* Lost Reports Feed */}
-        <div className="space-y-4">
+        <section aria-labelledby="lost-reports-heading" className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Search className="w-4 h-4 text-violet-400" />
+            <h2 id="lost-reports-heading" className="text-lg font-bold text-white flex items-center gap-2">
+              <Search className="w-4 h-4 text-violet-400" aria-hidden="true" />
               <span>Recent Lost Item Reports</span>
-            </h3>
+            </h2>
             <span className="text-xs text-slate-400">{filteredLost.length} items</span>
           </div>
 
@@ -239,23 +234,25 @@ export const DashboardPage: React.FC = () => {
               <Card key={report.id} hoverEffect className="p-4 bg-[#131824] border-slate-800 flex gap-4">
                 <img
                   src={report.imageUrl}
-                  alt={report.title}
+                  alt={`Photo of lost item: ${report.title}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-20 h-20 rounded-xl object-cover border border-slate-800 shrink-0"
                 />
                 <div className="flex-1 space-y-1.5 min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-white truncate">{report.title}</h4>
+                    <h3 className="text-sm font-bold text-white truncate">{report.title}</h3>
                     <Badge variant="violet" size="sm">{report.category}</Badge>
                   </div>
                   <p className="text-xs text-slate-400 line-clamp-2">{report.description}</p>
 
                   <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 pt-1">
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-500" />
+                      <MapPin className="w-3 h-3 text-slate-500" aria-hidden="true" />
                       {report.locationLost}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-500" />
+                      <Clock className="w-3 h-3 text-slate-500" aria-hidden="true" />
                       {formatTimeAgo(report.dateLost)}
                     </span>
                   </div>
@@ -263,15 +260,15 @@ export const DashboardPage: React.FC = () => {
               </Card>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Found Reports Feed */}
-        <div className="space-y-4">
+        <section aria-labelledby="found-reports-heading" className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <PlusCircle className="w-4 h-4 text-cyan-400" />
+            <h2 id="found-reports-heading" className="text-lg font-bold text-white flex items-center gap-2">
+              <PlusCircle className="w-4 h-4 text-cyan-400" aria-hidden="true" />
               <span>Recent Found Item Reports</span>
-            </h3>
+            </h2>
             <span className="text-xs text-slate-400">{filteredFound.length} items</span>
           </div>
 
@@ -280,23 +277,25 @@ export const DashboardPage: React.FC = () => {
               <Card key={report.id} hoverEffect className="p-4 bg-[#131824] border-slate-800 flex gap-4">
                 <img
                   src={report.imageUrl}
-                  alt={report.title}
+                  alt={`Photo of found item: ${report.title}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-20 h-20 rounded-xl object-cover border border-slate-800 shrink-0"
                 />
                 <div className="flex-1 space-y-1.5 min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-white truncate">{report.title}</h4>
+                    <h3 className="text-sm font-bold text-white truncate">{report.title}</h3>
                     <Badge variant="cyan" size="sm">{report.category}</Badge>
                   </div>
                   <p className="text-xs text-slate-400 line-clamp-2">{report.description}</p>
 
                   <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 pt-1">
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-500" />
+                      <MapPin className="w-3 h-3 text-slate-500" aria-hidden="true" />
                       {report.locationFound}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-500" />
+                      <Clock className="w-3 h-3 text-slate-500" aria-hidden="true" />
                       {formatTimeAgo(report.dateFound)}
                     </span>
                   </div>
@@ -304,7 +303,7 @@ export const DashboardPage: React.FC = () => {
               </Card>
             ))}
           </div>
-        </div>
+        </section>
 
       </div>
 
